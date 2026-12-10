@@ -7,8 +7,9 @@
 #include <pose_cov_ops/pose_cov_ops.h>
 //
 #include <gtest/gtest.h>
-#include <iostream>
 #include <mrpt/poses/CPose3D.h>
+
+#include <iostream>
 
 #if PACKAGE_ROS_VERSION == 1
 #include <mrpt/ros1bridge/pose.h>
@@ -18,7 +19,8 @@ namespace m2r = mrpt::ros1bridge;
 namespace m2r = mrpt::ros2bridge;
 #endif
 
-TEST(PoseCovOps, composition) {
+TEST(PoseCovOps, composition)
+{
   using namespace std;
   using namespace pose_cov_ops;
 
@@ -51,12 +53,9 @@ TEST(PoseCovOps, composition) {
   const mrpt::poses::CPose3D b_mrpt = m2r::fromROS(b.pose);
   const mrpt::poses::CPose3D ab_mrpt = m2r::fromROS(ab.pose);
 
-  std::cout << "a: " << a_mrpt.asString() << "\nRot:\n"
-            << a_mrpt.getRotationMatrix() << "\n";
-  std::cout << "b: " << b_mrpt.asString() << "\nRot:\n"
-            << b_mrpt.getRotationMatrix() << "\n";
-  std::cout << "a+b: " << ab_mrpt.asString() << "\nRot:\n"
-            << ab_mrpt.getRotationMatrix() << "\n";
+  std::cout << "a: " << a_mrpt.asString() << "\nRot:\n" << a_mrpt.getRotationMatrix() << "\n";
+  std::cout << "b: " << b_mrpt.asString() << "\nRot:\n" << b_mrpt.getRotationMatrix() << "\n";
+  std::cout << "a+b: " << ab_mrpt.asString() << "\nRot:\n" << ab_mrpt.getRotationMatrix() << "\n";
 
 #if 0
   std::cout << "a: " << a << "\n";
@@ -67,7 +66,8 @@ TEST(PoseCovOps, composition) {
   EXPECT_NEAR(ab.pose.position.x, -0.3333333, 0.01);
 }
 
-TEST(PoseCovOps, compositionTF2) {
+TEST(PoseCovOps, compositionTF2)
+{
   using namespace std;
   using namespace pose_cov_ops;
 
@@ -91,12 +91,9 @@ TEST(PoseCovOps, compositionTF2) {
   const mrpt::poses::CPose3D b_mrpt = m2r::fromROS(b);
   const mrpt::poses::CPose3D ab_mrpt = m2r::fromROS(ab.pose);
 
-  std::cout << "a: " << a_mrpt.asString() << "\nRot:\n"
-            << a_mrpt.getRotationMatrix() << "\n";
-  std::cout << "b: " << b_mrpt.asString() << "\nRot:\n"
-            << b_mrpt.getRotationMatrix() << "\n";
-  std::cout << "a+b: " << ab_mrpt.asString() << "\nRot:\n"
-            << ab_mrpt.getRotationMatrix() << "\n";
+  std::cout << "a: " << a_mrpt.asString() << "\nRot:\n" << a_mrpt.getRotationMatrix() << "\n";
+  std::cout << "b: " << b_mrpt.asString() << "\nRot:\n" << b_mrpt.getRotationMatrix() << "\n";
+  std::cout << "a+b: " << ab_mrpt.asString() << "\nRot:\n" << ab_mrpt.getRotationMatrix() << "\n";
 
 #if 0
   std::cout << "a: " << a << "\n";
@@ -108,7 +105,8 @@ TEST(PoseCovOps, compositionTF2) {
 }
 
 // Run all the tests that were declared with TEST()
-int main(int argc, char **argv) {
+int main(int argc, char **argv)
+{
   testing::InitGoogleTest(&argc, argv);
   return RUN_ALL_TESTS();
 }
