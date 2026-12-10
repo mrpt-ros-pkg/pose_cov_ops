@@ -1,0 +1,70 @@
+# Based on GTSAM file (by @ProfFan)
+name: CI Build colcon
+
+on:
+  push:
+    branches: ["master"]
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+# Minimal GITHUB_TOKEN permissions (principle of least privilege)
+permissions:
+  contents: read
+
+jobs:
+  build_github_hosted:
+    name: "x86_64 / ${{ matrix.name }}"
+    runs-on: ubuntu-latest
+    env:
+      DEBIAN_FRONTEND: noninteractive
+    strategy:
+      # Report every distro, even if one of them fails.
+      fail-fast: false
+      matrix:
+        include:
+          # Humble Hawksbill (May 2022 - May 2027)
+          - name: humble
+            docker_image: ros:humble
+
+          # Jazzy Jalisco (May 2024 - May 2029)
+          - name: jazzy
+            docker_image: ros:jazzy
+
+          # Lyrical Luth (May 2026 - May 2031)
+          - name: lyrical
+            docker_image: ros:lyrical
+
+    container:
+      image: ${{ matrix.docker_image }}
+
+    steps:
+      - name: Install Git
+        run: apt-get update && apt-get install -y git curl gnupg2 ca-certificates
+
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # Pre-built ros:* images have ROS base but need colcon/rosdep tooling.
+      - name: Install colcon and rosdep
+        run: |
+          apt-get install -y python3-colcon-common-extensions python3-rosdep ros-dev-tools
+          test -f /etc/ros/rosdep/sources.list.d/20-default.list || rosdep init
+
+      - name: Install rosdep dependencies
+        run: |
+          . /opt/ros/*/setup.sh
+          for i in 1 2 3; do rosdep update && break || { echo "rosdep update failed (attempt $i/3), retrying..."; sleep 10; }; done
+          rosdep install --from-paths . --ignore-src -r -y
+
+      - name: Build with colcon
+        run: |
+          . /opt/ros/*/setup.sh
+          MAKEFLAGS="-j2" colcon build --symlink-install --event-handlers console_direct+
+
+      - name: Run unit tests
+        run: |
+          . /opt/ros/*/setup.sh
+          colcon test --event-handlers console_direct+
+          colcon test-result --verbose
