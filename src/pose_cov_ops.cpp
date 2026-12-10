@@ -17,14 +17,14 @@ namespace m2r = mrpt::ros1bridge;
 namespace m2r = mrpt::ros2bridge;
 #endif
 
-void pose_cov_ops::compose(const Pose &a, const Pose &b, Pose &out) {
-
+void pose_cov_ops::compose(const Pose &a, const Pose &b, Pose &out)
+{
   out = m2r::toROS_Pose(m2r::fromROS(a) + m2r::fromROS(b));
 }
 
-void pose_cov_ops::compose(const PoseWithCovariance &a,
-                           const PoseWithCovariance &b,
-                           PoseWithCovariance &out) {
+void pose_cov_ops::compose(
+    const PoseWithCovariance &a, const PoseWithCovariance &b, PoseWithCovariance &out)
+{
   using namespace mrpt::poses;
 
   const CPose3DPDFGaussian A = m2r::fromROS(a);
@@ -34,8 +34,8 @@ void pose_cov_ops::compose(const PoseWithCovariance &a,
   out = m2r::toROS_Pose(OUT);
 }
 
-void pose_cov_ops::compose(const PoseWithCovariance &a, const Pose &b,
-                           PoseWithCovariance &out) {
+void pose_cov_ops::compose(const PoseWithCovariance &a, const Pose &b, PoseWithCovariance &out)
+{
   using namespace mrpt::poses;
 
   CPose3DPDFGaussian A = m2r::fromROS(a);
@@ -45,20 +45,20 @@ void pose_cov_ops::compose(const PoseWithCovariance &a, const Pose &b,
   out = m2r::toROS_Pose(A);
 }
 
-void pose_cov_ops::compose(const Pose &a, const PoseWithCovariance &b,
-                           PoseWithCovariance &out) {
+void pose_cov_ops::compose(const Pose &a, const PoseWithCovariance &b, PoseWithCovariance &out)
+{
   using namespace mrpt::poses;
 
   const CPose3D A = m2r::fromROS(a);
   CPose3DPDFGaussian B = m2r::fromROS(b);
 
-  B.changeCoordinatesReference(A); // b = a (+) b
+  B.changeCoordinatesReference(A);  // b = a (+) b
   out = m2r::toROS_Pose(B);
 }
 
-pose_cov_ops::PoseWithCovariance
-pose_cov_ops::compose(const pose_cov_ops::PoseWithCovariance &a,
-                      const tf2::Transform &b) {
+pose_cov_ops::PoseWithCovariance pose_cov_ops::compose(
+    const pose_cov_ops::PoseWithCovariance &a, const tf2::Transform &b)
+{
   using namespace mrpt::poses;
 
   CPose3DPDFGaussian A = m2r::fromROS(a);
@@ -68,13 +68,14 @@ pose_cov_ops::compose(const pose_cov_ops::PoseWithCovariance &a,
   return m2r::toROS_Pose(A);
 }
 
-void pose_cov_ops::inverseCompose(const Pose &a, const Pose &b, Pose &out) {
+void pose_cov_ops::inverseCompose(const Pose &a, const Pose &b, Pose &out)
+{
   out = m2r::toROS_Pose(m2r::fromROS(a) - m2r::fromROS(b));
 }
 
-void pose_cov_ops::inverseCompose(const PoseWithCovariance &a,
-                                  const PoseWithCovariance &b,
-                                  PoseWithCovariance &out) {
+void pose_cov_ops::inverseCompose(
+    const PoseWithCovariance &a, const PoseWithCovariance &b, PoseWithCovariance &out)
+{
   using namespace mrpt::poses;
 
   const CPose3DPDFGaussian A = m2r::fromROS(a);
@@ -83,8 +84,9 @@ void pose_cov_ops::inverseCompose(const PoseWithCovariance &a,
   const CPose3DPDFGaussian OUT = A - B;
   out = m2r::toROS_Pose(OUT);
 }
-void pose_cov_ops::inverseCompose(const PoseWithCovariance &a, const Pose &b,
-                                  PoseWithCovariance &out) {
+void pose_cov_ops::inverseCompose(
+    const PoseWithCovariance &a, const Pose &b, PoseWithCovariance &out)
+{
   using namespace mrpt::poses;
   using namespace mrpt::math;
 
@@ -97,8 +99,9 @@ void pose_cov_ops::inverseCompose(const PoseWithCovariance &a, const Pose &b,
   out = m2r::toROS_Pose(OUT);
 }
 
-void pose_cov_ops::inverseCompose(const Pose &a, const PoseWithCovariance &b,
-                                  PoseWithCovariance &out) {
+void pose_cov_ops::inverseCompose(
+    const Pose &a, const PoseWithCovariance &b, PoseWithCovariance &out)
+{
   using namespace mrpt::poses;
   using namespace mrpt::math;
 
@@ -111,9 +114,9 @@ void pose_cov_ops::inverseCompose(const Pose &a, const PoseWithCovariance &b,
   out = m2r::toROS_Pose(OUT);
 }
 
-pose_cov_ops::PoseWithCovariance
-pose_cov_ops::inverseCompose(const pose_cov_ops::PoseWithCovariance &a,
-                             const tf2::Transform &b) {
+pose_cov_ops::PoseWithCovariance pose_cov_ops::inverseCompose(
+    const pose_cov_ops::PoseWithCovariance &a, const tf2::Transform &b)
+{
   using namespace mrpt::poses;
   using namespace mrpt::math;
 
