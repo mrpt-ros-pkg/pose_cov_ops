@@ -113,7 +113,6 @@ else()
 	target_link_libraries(${PROJECT_NAME}
 		mrpt_libros_bridge::mrpt_libros_bridge
 		mrpt::mrpt_poses
-		rclcpp::rclcpp
 		tf2::tf2
 		${geometry_msgs_TARGETS}
 		)
@@ -185,18 +184,20 @@ if (ROS_2)
 	#find_package(ament_cmake_cpplint REQUIRED)
 	#find_package(ament_cmake_lint_cmake REQUIRED)
 	#find_package(ament_cmake_uncrustify REQUIRED)
-	find_package(ament_cmake_xmllint REQUIRED)
+	if(BUILD_TESTING)
+		find_package(ament_cmake_xmllint REQUIRED)
 
-	#ament_copyright()
-	#ament_cpplint()
-	#ament_lint_cmake()
-	ament_xmllint()
+		#ament_copyright()
+		#ament_cpplint()
+		#ament_lint_cmake()
+		ament_xmllint()
 
-	find_package(ament_cmake_gtest REQUIRED)
+		find_package(ament_cmake_gtest REQUIRED)
 
-	ament_add_gtest(${PROJECT_NAME}-test test/test_pose_cov_ops.cpp)
+		ament_add_gtest(${PROJECT_NAME}-test test/test_pose_cov_ops.cpp)
+	endif()
 
-	ament_export_dependencies(mrpt_libros_bridge mrpt_poses)
+	ament_export_dependencies(geometry_msgs tf2 mrpt_libros_bridge mrpt_poses)
 
 	# Export old-style CMake variables
 	ament_export_include_directories("include/${PROJECT_NAME}")
